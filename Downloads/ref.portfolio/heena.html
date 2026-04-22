@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YourName — Portfolio</title>
+
+<style>
+  :root {
+    --color-background-primary: #ffffff;
+    --color-background-secondary: #f7f7f8;
+    --color-background-tertiary: #ececed;
+    --color-background-info: #eff6ff;
+    --color-background-success: #f0fdf4;
+    --color-text-primary: #111111;
+    --color-text-secondary: #6b7280;
+    --color-text-tertiary: #9ca3af;
+    --color-text-info: #3b82f6;
+    --color-text-success: #16a34a;
+    --color-border-primary: #d1d5db;
+    --color-border-secondary: #d1d5db;
+    --color-border-tertiary: #e5e7eb;
+    --color-border-info: #bfdbfe;
+    --border-radius-lg: 10px;
+    --border-radius-md: 6px;
+  }
+  * { box-sizing: border-box; }
+  .browser { background: var(--color-background-secondary); border-radius: var(--border-radius-lg); border: 0.5px solid var(--color-border-tertiary); overflow: hidden; }
+  .browser-bar { background: var(--color-background-primary); border-bottom: 0.5px solid var(--color-border-tertiary); padding: 10px 14px; display: flex; align-items: center; gap: 8px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--color-border-secondary); }
+  .url-bar { flex: 1; background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 4px 10px; font-size: 11px; color: var(--color-text-tertiary); }
+  .portfolio-page { background: var(--color-background-primary); }
+
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 14px 28px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .nav-logo { font-size: 14px; font-weight: 500; color: var(--color-text-primary); }
+  .nav-links { display: flex; gap: 20px; }
+  .nav-links span { font-size: 12px; color: var(--color-text-secondary); cursor: pointer; }
+  .nav-links span:hover { color: var(--color-text-primary); }
+  .nav-cta { font-size: 12px; color: var(--color-text-info); border: 0.5px solid var(--color-border-info); border-radius: var(--border-radius-md); padding: 5px 12px; cursor: pointer; }
+
+  .hero { padding: 48px 28px 40px; display: flex; align-items: center; gap: 28px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .avatar { width: 72px; height: 72px; border-radius: 50%; background: var(--color-background-info); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 500; color: var(--color-text-info); flex-shrink: 0; border: 0.5px solid var(--color-border-info); }
+  .hero-text { flex: 1; }
+  .hero-name { font-size: 22px; font-weight: 500; color: var(--color-text-primary); margin: 0 0 4px; }
+  .hero-role { font-size: 14px; color: var(--color-text-info); margin: 0 0 8px; }
+  .hero-bio { font-size: 12px; color: var(--color-text-secondary); margin: 0 0 14px; line-height: 1.6; max-width: 440px; }
+  .hero-btns { display: flex; gap: 8px; }
+  .btn-primary { font-size: 12px; background: var(--color-background-info); color: var(--color-text-info); border: 0.5px solid var(--color-border-info); border-radius: var(--border-radius-md); padding: 6px 14px; cursor: pointer; }
+  .btn-outline { font-size: 12px; color: var(--color-text-secondary); border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 6px 14px; cursor: pointer; }
+  .status-pill { display: inline-flex; align-items: center; gap: 5px; background: var(--color-background-success); color: var(--color-text-success); border-radius: 20px; padding: 3px 10px; font-size: 11px; margin-bottom: 10px; }
+  .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--color-text-success); }
+
+  .section { padding: 28px 28px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .section-label { font-size: 11px; font-weight: 500; color: var(--color-text-tertiary); letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 16px; }
+
+  .proj-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .proj-card { background: var(--color-background-secondary); border-radius: var(--border-radius-lg); border: 0.5px solid var(--color-border-tertiary); overflow: hidden; cursor: pointer; transition: border-color 0.15s; }
+  .proj-card:hover { border-color: var(--color-border-secondary); }
+  .proj-thumb { height: 70px; background: var(--color-background-tertiary); border-bottom: 0.5px solid var(--color-border-tertiary); display: flex; align-items: center; justify-content: center; }
+  .proj-thumb-inner { width: 36px; height: 28px; background: var(--color-background-primary); border-radius: 4px; border: 0.5px solid var(--color-border-secondary); }
+  .proj-body { padding: 10px 10px 12px; }
+  .proj-title { font-size: 12px; font-weight: 500; color: var(--color-text-primary); margin: 0 0 3px; }
+  .proj-desc { font-size: 11px; color: var(--color-text-secondary); margin: 0 0 8px; line-height: 1.4; }
+  .proj-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .tag { font-size: 10px; background: var(--color-background-primary); color: var(--color-text-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: 4px; padding: 2px 6px; }
+  .proj-links { display: flex; gap: 6px; margin-top: 8px; }
+  .proj-link { font-size: 10px; color: var(--color-text-info); }
+
+  .skills-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .skill-group { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px; }
+  .skill-group-title { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); margin: 0 0 8px; }
+  .skill-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .skill-chip { font-size: 10px; background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: 4px; padding: 3px 7px; color: var(--color-text-primary); }
+
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+  .tl-item { display: flex; gap: 14px; padding-bottom: 20px; position: relative; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-left { display: flex; flex-direction: column; align-items: center; width: 28px; flex-shrink: 0; }
+  .tl-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--color-background-primary); border: 1.5px solid var(--color-border-secondary); flex-shrink: 0; margin-top: 4px; }
+  .tl-line { flex: 1; width: 1px; background: var(--color-border-tertiary); margin-top: 4px; }
+  .tl-item:last-child .tl-line { display: none; }
+  .tl-content { flex: 1; }
+  .tl-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin: 0 0 2px; }
+  .tl-company { font-size: 11px; color: var(--color-text-info); margin: 0 0 2px; }
+  .tl-date { font-size: 11px; color: var(--color-text-tertiary); margin: 0 0 6px; }
+  .tl-bullets { margin: 0; padding: 0 0 0 12px; }
+  .tl-bullets li { font-size: 11px; color: var(--color-text-secondary); line-height: 1.5; }
+
+  .contact-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .contact-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px 16px; display: flex; align-items: center; gap: 10px; border: 0.5px solid var(--color-border-tertiary); flex: 1; min-width: 120px; }
+  .contact-icon { width: 28px; height: 28px; border-radius: var(--border-radius-md); background: var(--color-background-primary); display: flex; align-items: center; justify-content: center; border: 0.5px solid var(--color-border-tertiary); flex-shrink: 0; }
+  .contact-label { font-size: 10px; color: var(--color-text-tertiary); margin: 0; }
+  .contact-val { font-size: 12px; font-weight: 500; color: var(--color-text-primary); margin: 0; }
+
+  .footer { padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; background: var(--color-background-secondary); }
+  .footer-copy { font-size: 11px; color: var(--color-text-tertiary); }
+  .footer-links { display: flex; gap: 12px; }
+  .footer-links span { font-size: 11px; color: var(--color-text-tertiary); }
+
+  .section-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .view-all { font-size: 11px; color: var(--color-text-info); cursor: pointer; }
+</style>
+
+</head>
+<body>
+
+<div class="browser">
+  <div class="browser-bar">
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    <div class="url-bar">yourname.dev</div>
+  </div>
+
+  <div class="portfolio-page">
+
+    <div class="nav">
+      <div class="nav-logo">Your Name.</div>
+      <div class="nav-links">
+        <span onclick="sendPrompt('How should I structure my portfolio navigation?')">About</span>
+        <span onclick="sendPrompt('How many projects should I show on my portfolio?')">Projects</span>
+        <span>Skills</span>
+        <span>Experience</span>
+      </div>
+      <div class="nav-cta" onclick="sendPrompt('What should my portfolio contact CTA say?')">Hire me</div>
+    </div>
+
+    <div class="hero">
+      <div class="avatar">YN</div>
+      <div class="hero-text">
+        <div class="status-pill"><span class="status-dot"></span>Open to opportunities</div>
+        <p class="hero-name">Your Name</p>
+        <p class="hero-role">Full-stack developer · 3 yrs experience</p>
+        <p class="hero-bio">I build fast, accessible web apps that solve real problems. Passionate about clean code and thoughtful UI. Previously at Startup X and Agency Y.</p>
+        <div class="hero-btns">
+          <div class="btn-primary" onclick="sendPrompt('What should I write in my portfolio hero section?')">View my work</div>
+          <div class="btn-outline">Download resume</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header-row">
+        <div class="section-label">Projects</div>
+        <div class="view-all" onclick="sendPrompt('How should I write project descriptions for my portfolio?')">How to write descriptions ↗</div>
+      </div>
+      <div class="proj-grid">
+        <div class="proj-card" onclick="sendPrompt('What details should each portfolio project card include?')">
+          <div class="proj-thumb" style="background: #E6F1FB;"><div class="proj-thumb-inner"></div></div>
+          <div class="proj-body">
+            <p class="proj-title">Project one</p>
+            <p class="proj-desc">Short problem statement + result. e.g. Reduced checkout drop-off by 32%.</p>
+            <div class="proj-tags"><span class="tag">React</span><span class="tag">Node</span><span class="tag">PostgreSQL</span></div>
+            <div class="proj-links"><span class="proj-link">Live demo</span><span class="proj-link" style="color:var(--color-text-secondary)">GitHub</span></div>
+          </div>
+        </div>
+        <div class="proj-card" onclick="sendPrompt('What details should each portfolio project card include?')">
+          <div class="proj-thumb" style="background: #E1F5EE;"><div class="proj-thumb-inner"></div></div>
+          <div class="proj-body">
+            <p class="proj-title">Project two</p>
+            <p class="proj-desc">Short problem statement + result. e.g. Built for 10k+ daily active users.</p>
+            <div class="proj-tags"><span class="tag">Next.js</span><span class="tag">Tailwind</span><span class="tag">AWS</span></div>
+            <div class="proj-links"><span class="proj-link">Live demo</span><span class="proj-link" style="color:var(--color-text-secondary)">GitHub</span></div>
+          </div>
+        </div>
+        <div class="proj-card" onclick="sendPrompt('What details should each portfolio project card include?')">
+          <div class="proj-thumb" style="background: #FAEEDA;"><div class="proj-thumb-inner"></div></div>
+          <div class="proj-body">
+            <p class="proj-title">Project three</p>
+            <p class="proj-desc">Short problem statement + result. e.g. Won 1st at HackIndia 2024.</p>
+            <div class="proj-tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">ML</span></div>
+            <div class="proj-links"><span class="proj-link">Live demo</span><span class="proj-link" style="color:var(--color-text-secondary)">GitHub</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">Skills</div>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <div class="skill-group-title">Languages</div>
+          <div class="skill-chips">
+            <span class="skill-chip">JavaScript</span><span class="skill-chip">TypeScript</span><span class="skill-chip">Python</span><span class="skill-chip">SQL</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-title">Frameworks</div>
+          <div class="skill-chips">
+            <span class="skill-chip">React</span><span class="skill-chip">Next.js</span><span class="skill-chip">Node.js</span><span class="skill-chip">FastAPI</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-title">Tools & platforms</div>
+          <div class="skill-chips">
+            <span class="skill-chip">Git</span><span class="skill-chip">Docker</span><span class="skill-chip">AWS</span><span class="skill-chip">Figma</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">Experience</div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+          <div class="tl-content">
+            <p class="tl-title">Senior Frontend developer</p>
+            <p class="tl-company">Company</p>
+            <p class="tl-date">Oct 2023 – Present · Delhi, IN</p>
+            <ul class="tl-bullets">
+              <li>Led redesign that improved conversion rate by 18%</li>
+              <li>Built component library used by 4 teams</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+          <div class="tl-content">
+            <p class="tl-title">Frontend developer</p>
+            <p class="tl-company">Previous Company</p>
+            <p class="tl-date">Jun 2021 – Dec 2022 · Remote</p>
+            <ul class="tl-bullets">
+              <li>Shipped 12 features across web and mobile</li>
+              <li>Reduced page load time by 40% via code splitting</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-left"><div class="tl-dot"></div></div>
+          <div class="tl-content">
+            <p class="tl-title">B.Tech, Computer Science</p>
+            <p class="tl-company">Your University</p>
+            <p class="tl-date">2017 – 2021</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" style="border-bottom: none;">
+      <div class="section-label">Contact</div>
+      <div class="contact-row">
+        <div class="contact-card">
+          <div class="contact-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-secondary)" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+          </div>
+          <div><p class="contact-label">Email</p><p class="contact-val">YourName@email.com</p></div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-secondary)" stroke-width="1.5"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </div>
+          <div><p class="contact-label">LinkedIn</p><p class="contact-val">linkedin.com/in/you</p></div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-secondary)" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          </div>
+          <div><p class="contact-label">GitHub</p><p class="contact-val">github.com/you</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="footer-copy">© 2026 Heena.</div>
+      <div class="footer-links">
+        <span>Privacy</span>
+        <span>Terms</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
+
+
